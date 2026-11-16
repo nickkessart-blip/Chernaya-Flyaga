@@ -1,0 +1,264 @@
+{
+  "id": "monastery",
+  "name": "Затонувший монастырь",
+  "act": 4,
+  "playerBound": 10.4,
+  "ambient": {
+    "fogColor": "#151b17",
+    "fogNear": 6,
+    "fogFar": 36,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.5,
+    "moonIntensity": 0.35,
+    "hemiIntensity": 0.55
+  },
+  "audio": {
+    "ambient": "tavern_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 9,
+    "yaw": 0
+  },
+  "spawnFromDoor": {
+    "swamp": {
+      "x": 0,
+      "y": 1.7,
+      "z": 9,
+      "yaw": 0
+    },
+    "catacombs": {
+      "x": 0,
+      "y": 1.7,
+      "z": -8.8,
+      "yaw": 3.141593
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        22.0,
+        0.2,
+        22.0
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "wood",
+      "collide": false
+    },
+    {
+      "size": [
+        22.0,
+        6,
+        0.4
+      ],
+      "pos": [
+        0,
+        3.0,
+        -11.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        22.0,
+        6,
+        0.4
+      ],
+      "pos": [
+        0,
+        3.0,
+        11.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        6,
+        22.0
+      ],
+      "pos": [
+        -11.0,
+        3.0,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        6,
+        22.0
+      ],
+      "pos": [
+        11.0,
+        3.0,
+        0
+      ],
+      "tex": "wall_stone"
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        0.5,
+        0,
+        10.5
+      ],
+      "goto": "swamp",
+      "rotY": 3.141593,
+      "label": "на болото"
+    },
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        -10.5
+      ],
+      "goto": "catacombs",
+      "rotY": 0,
+      "label": "в катакомбы",
+      "requires": "monk_truth",
+      "lockedText": "Монах знает, что ждёт внизу. Нужно с ним поговорить."
+    },
+    {
+      "model": "npc_stranger",
+      "pos": [
+        4,
+        0,
+        -3.5
+      ],
+      "dialogueId": "monastery_monk"
+    },
+    {
+      "model": "table",
+      "pos": [
+        4.5,
+        0,
+        -6
+      ]
+    },
+    {
+      "model": "crate",
+      "pos": [
+        -4.5,
+        0,
+        6.5
+      ]
+    },
+    {
+      "model": "brazier",
+      "pos": [
+        -4.9,
+        0,
+        -7.4
+      ],
+      "lit": true
+    },
+    {
+      "model": "brazier",
+      "pos": [
+        4.9,
+        0,
+        -7.4
+      ],
+      "lit": true
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        0,
+        0,
+        7
+      ],
+      "lit": true
+    },
+    {
+      "model": "candle",
+      "pos": [
+        5.1,
+        0.9,
+        -6.1
+      ],
+      "lit": true
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        4.1,
+        0.9,
+        -6
+      ],
+      "itemId": "monastery_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -4.5,
+        0.84,
+        6.5
+      ],
+      "itemId": "monastery_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        4.75,
+        0.9,
+        -6
+      ],
+      "itemId": "monastery_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        -4.7,
+        0.84,
+        6.5
+      ],
+      "itemId": "monastery_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "note",
+      "pos": [
+        4.5,
+        0.9,
+        -6
+      ],
+      "itemId": "note_07",
+      "itemName": "Последний обет",
+      "itemDesc": "Свидетельство 7 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Сердце кормится согласием. Кто забывает имя умершего, тот отдаёт ему лицо.\n\nВсе восемь свидетельств соединяют память. Но одной бумаги мало. Выслушай живых. Правда, которую не услышал, остаётся ложью.»",
+      "noteIndex": 7
+    }
+  ],
+  "triggers": [
+    {
+      "id": "monastery",
+      "pos": [
+        0,
+        0,
+        6.5
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Ни икон, ни имён. Только следы, словно лица со стен стёрли ногтями."
+    }
+  ]
+}

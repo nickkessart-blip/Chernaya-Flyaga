@@ -1,0 +1,254 @@
+{
+  "id": "mill",
+  "name": "Мельница",
+  "act": 2,
+  "playerBound": 5.4,
+  "ambient": {
+    "fogColor": "#151b17",
+    "fogNear": 6,
+    "fogFar": 36,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.5,
+    "moonIntensity": 0.35,
+    "hemiIntensity": 0.55
+  },
+  "audio": {
+    "ambient": "tavern_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 4.5,
+    "yaw": 0
+  },
+  "spawnFromDoor": {
+    "village": {
+      "x": 0,
+      "y": 1.7,
+      "z": 4.5,
+      "yaw": 0
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        12.0,
+        0.2,
+        12.0
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "wood",
+      "collide": false
+    },
+    {
+      "size": [
+        12.0,
+        4,
+        0.4
+      ],
+      "pos": [
+        0,
+        2.0,
+        -6.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        12.0,
+        4,
+        0.4
+      ],
+      "pos": [
+        0,
+        2.0,
+        6.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        4,
+        12.0
+      ],
+      "pos": [
+        -6.0,
+        2.0,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        4,
+        12.0
+      ],
+      "pos": [
+        6.0,
+        2.0,
+        0
+      ],
+      "tex": "wall_stone"
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        5.4
+      ],
+      "goto": "village",
+      "rotY": 3.141593,
+      "label": "наружу"
+    },
+    {
+      "model": "chest",
+      "pos": [
+        2.2,
+        1.03,
+        -2.5
+      ],
+      "id": "miller_box",
+      "event": "open_box"
+    },
+    {
+      "model": "table",
+      "pos": [
+        -2.8,
+        0,
+        -3.6
+      ]
+    },
+    {
+      "model": "crate",
+      "pos": [
+        3.4,
+        0,
+        2
+      ]
+    },
+    {
+      "model": "barrel",
+      "pos": [
+        -3.7,
+        0,
+        2.6
+      ]
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        0,
+        0,
+        2
+      ],
+      "lit": true
+    },
+    {
+      "model": "lantern",
+      "pos": [
+        -2.8,
+        0.9,
+        -3.6
+      ],
+      "lit": true
+    },
+    {
+      "model": "npc_villager",
+      "pos": [
+        4,
+        0,
+        -4.4
+      ],
+      "dialogueId": "mill_miller",
+      "hideFlag": "box_opened"
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        3.4,
+        0.84,
+        2
+      ],
+      "itemId": "mill_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -2.5,
+        0.9,
+        -3.6
+      ],
+      "itemId": "mill_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "crate",
+      "pos": [
+        4.2,
+        0,
+        2
+      ]
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        4.05,
+        0.84,
+        2
+      ],
+      "itemId": "mill_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        -2.7,
+        0.9,
+        -3.6
+      ],
+      "itemId": "mill_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "note",
+      "pos": [
+        -3.3,
+        0.9,
+        -3.6
+      ],
+      "itemId": "note_02",
+      "itemName": "Записка мельника",
+      "itemDesc": "Свидетельство 2 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Я не крал её. Она стояла на пороге. Внутри не пыль — всё, что я забыл. Если открыть, оно вспомнит тебя.\n\nКлюч у колодца. Пусть там и лежит.»",
+      "noteIndex": 2
+    }
+  ],
+  "triggers": [
+    {
+      "id": "enter",
+      "pos": [
+        0,
+        0,
+        3.7
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Мельница скрипит без ветра. Шкатулка лежит на жернове."
+    }
+  ]
+}

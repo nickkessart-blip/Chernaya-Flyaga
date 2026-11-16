@@ -1,0 +1,221 @@
+{
+  "id": "swamp",
+  "name": "Болото · тропа к монастырю",
+  "act": 4,
+  "playerBound": 18,
+  "ambient": {
+    "fogColor": "#152823",
+    "fogNear": 8,
+    "fogFar": 52,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.6,
+    "moonIntensity": 1.5,
+    "hemiIntensity": 0.85
+  },
+  "audio": {
+    "ambient": "swamp_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 15,
+    "yaw": 0
+  },
+  "spawnFromDoor": {
+    "village": {
+      "x": 0,
+      "y": 1.7,
+      "z": 15,
+      "yaw": 0
+    },
+    "monastery": {
+      "x": 0,
+      "y": 1.7,
+      "z": -15,
+      "yaw": 3.141593
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        37.2,
+        0.2,
+        37.2
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "ground_dirt",
+      "collide": false
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        0.5,
+        0,
+        17.8
+      ],
+      "goto": "village",
+      "rotY": 3.141593,
+      "label": "в деревню"
+    },
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        -17.5
+      ],
+      "goto": "monastery",
+      "rotY": 0,
+      "label": "в монастырь",
+      "requires": "stranger_truth",
+      "lockedText": "Странник у настила хочет что-то сказать. Я обещал выслушать."
+    },
+    {
+      "model": "npc_stranger",
+      "pos": [
+        -2.4,
+        0,
+        7
+      ],
+      "dialogueId": "swamp_stranger"
+    },
+    {
+      "model": "npc_villager",
+      "pos": [
+        3,
+        0,
+        -7.5
+      ],
+      "dialogueId": "swamp_miller"
+    },
+    {
+      "model": "table",
+      "pos": [
+        -2.6,
+        0,
+        5.5
+      ]
+    },
+    {
+      "model": "crate",
+      "pos": [
+        2.8,
+        0,
+        -6
+      ]
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        1.3,
+        0,
+        12
+      ],
+      "lit": true
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        -1.3,
+        0,
+        0
+      ],
+      "lit": true
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        1.3,
+        0,
+        -12
+      ],
+      "lit": true
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -2.3,
+        0.9,
+        5.5
+      ],
+      "itemId": "swamp_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        2.8,
+        0.84,
+        -6
+      ],
+      "itemId": "swamp_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        -3.2,
+        0.9,
+        5.5
+      ],
+      "itemId": "swamp_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        2.5999999999999996,
+        0.84,
+        -6
+      ],
+      "itemId": "swamp_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "fuel",
+      "pos": [
+        -3,
+        0.9,
+        5.5
+      ],
+      "itemId": "swamp_fuel"
+    },
+    {
+      "model": "note",
+      "pos": [
+        -2.6,
+        0.88,
+        5.5
+      ],
+      "itemId": "note_06",
+      "itemName": "Страница Странника",
+      "itemDesc": "Свидетельство 6 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Фляга холодная даже у костра. Она не лечит. Просто отодвигает минуту, когда начинаешь слушать.\n\nЯ думал, голос мой. Потом встретил ещё одного. Он помнил того же деда.»",
+      "noteIndex": 6
+    }
+  ],
+  "triggers": [
+    {
+      "id": "swamp",
+      "pos": [
+        0,
+        0,
+        11
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Дед: Ещё немного, сынок. Здесь все дороги ведут домой."
+    }
+  ]
+}
