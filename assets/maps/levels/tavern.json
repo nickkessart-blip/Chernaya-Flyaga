@@ -1,0 +1,317 @@
+{
+  "id": "tavern",
+  "name": "Пьяный Гусь",
+  "act": 1,
+  "playerBound": 6.4,
+  "ambient": {
+    "fogColor": "#151b17",
+    "fogNear": 6,
+    "fogFar": 36,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.5,
+    "moonIntensity": 0.35,
+    "hemiIntensity": 0.55
+  },
+  "audio": {
+    "ambient": "tavern_ambient",
+    "music": "tavern_music"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 4.8,
+    "yaw": 0
+  },
+  "spawnFromDoor": {
+    "alley": {
+      "x": 0,
+      "y": 1.7,
+      "z": 5,
+      "yaw": 0
+    },
+    "village": {
+      "x": 5.1,
+      "y": 1.7,
+      "z": 0,
+      "yaw": 1.570796
+    },
+    "mill": {
+      "x": 0,
+      "y": 1.7,
+      "z": 4.4,
+      "yaw": 0
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        14.0,
+        0.2,
+        14.0
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "wood",
+      "collide": false
+    },
+    {
+      "size": [
+        14.0,
+        4,
+        0.4
+      ],
+      "pos": [
+        0,
+        2.0,
+        -7.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        14.0,
+        4,
+        0.4
+      ],
+      "pos": [
+        0,
+        2.0,
+        7.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        4,
+        14.0
+      ],
+      "pos": [
+        -7.0,
+        2.0,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        4,
+        14.0
+      ],
+      "pos": [
+        7.0,
+        2.0,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        6.6,
+        1.05,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.525,
+        -5.2
+      ],
+      "tex": "wood"
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        6.2
+      ],
+      "goto": "alley",
+      "rotY": 3.141593,
+      "label": "в подворотню"
+    },
+    {
+      "model": "door",
+      "pos": [
+        6.2,
+        0,
+        0.5
+      ],
+      "goto": "village",
+      "rotY": -1.570796,
+      "label": "в деревню"
+    },
+    {
+      "model": "npc_keeper",
+      "pos": [
+        0,
+        0,
+        -6.15
+      ],
+      "dialogueId": "tavern_keeper"
+    },
+    {
+      "model": "npc_maid",
+      "pos": [
+        3.7,
+        0,
+        -4
+      ],
+      "rotY": -0.5,
+      "dialogueId": "tavern_maid"
+    },
+    {
+      "model": "npc_stranger",
+      "pos": [
+        -4.4,
+        0,
+        -2.5
+      ],
+      "dialogueId": "tavern_stranger",
+      "hideFlag": "stranger_gone"
+    },
+    {
+      "model": "table",
+      "pos": [
+        -4,
+        0,
+        1
+      ]
+    },
+    {
+      "model": "stool",
+      "pos": [
+        -4,
+        0,
+        2.1
+      ]
+    },
+    {
+      "model": "table",
+      "pos": [
+        3.6,
+        0,
+        2.5
+      ]
+    },
+    {
+      "model": "barrel",
+      "pos": [
+        4.5,
+        0,
+        2.5
+      ]
+    },
+    {
+      "model": "candle",
+      "pos": [
+        -1.6,
+        1.08,
+        -5.2
+      ],
+      "lit": true
+    },
+    {
+      "model": "candle",
+      "pos": [
+        1.6,
+        1.08,
+        -5.2
+      ],
+      "lit": true
+    },
+    {
+      "model": "brazier",
+      "pos": [
+        -5.6,
+        0,
+        -5.7
+      ],
+      "lit": true
+    },
+    {
+      "model": "lantern",
+      "pos": [
+        -4,
+        0.9,
+        1
+      ],
+      "lit": true
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -2.5,
+        1.08,
+        -5.2
+      ],
+      "itemId": "tavern_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        3.5,
+        0.9,
+        2.5
+      ],
+      "itemId": "tavern_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        -1.85,
+        1.08,
+        -5.2
+      ],
+      "itemId": "tavern_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        3.3,
+        0.9,
+        2.5
+      ],
+      "itemId": "tavern_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "note",
+      "pos": [
+        4.5,
+        0.94,
+        2.5
+      ],
+      "itemId": "note_01",
+      "itemName": "Счёт на обороте",
+      "itemDesc": "Свидетельство 1 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Мельник не платил шесть недель. Шкатулка под жерновом. Ключ видел у колодца. Никому не отдавай пустой: он услышит.»\n\nПочерк хозяина. Последняя строчка зачёркнута.",
+      "noteIndex": 1
+    }
+  ],
+  "triggers": [
+    {
+      "id": "enter",
+      "pos": [
+        0,
+        0,
+        4
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Пахнет перегаром и дровами. Хозяин уже заметил меня."
+    }
+  ]
+}
