@@ -1,0 +1,277 @@
+{
+  "id": "village",
+  "name": "Деревня",
+  "act": 1,
+  "playerBound": 14,
+  "ambient": {
+    "fogColor": "#152823",
+    "fogNear": 8,
+    "fogFar": 52,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.6,
+    "moonIntensity": 1.5,
+    "hemiIntensity": 0.85
+  },
+  "audio": {
+    "ambient": "village_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": -11,
+    "y": 1.7,
+    "z": 0,
+    "yaw": -1.570796
+  },
+  "spawnFromDoor": {
+    "tavern": {
+      "x": -12.2,
+      "y": 1.7,
+      "z": 0,
+      "yaw": -1.570796
+    },
+    "mill": {
+      "x": 12.2,
+      "y": 1.7,
+      "z": 0,
+      "yaw": 1.570796
+    },
+    "house": {
+      "x": -7,
+      "y": 1.7,
+      "z": 11,
+      "yaw": 3.141593
+    },
+    "swamp": {
+      "x": 0,
+      "y": 1.7,
+      "z": -12.4,
+      "yaw": 3.141593
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        29.2,
+        0.2,
+        29.2
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "ground_dirt",
+      "collide": false
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        -14.1,
+        0,
+        -0.5
+      ],
+      "goto": "tavern",
+      "rotY": 1.570796,
+      "label": "в таверну"
+    },
+    {
+      "model": "door",
+      "pos": [
+        14.1,
+        0,
+        0.5
+      ],
+      "goto": "mill",
+      "rotY": -1.570796,
+      "label": "на мельницу",
+      "requires": "job_accepted",
+      "lockedText": "Сначала узнаю у хозяина таверны, зачем идти к мельнику."
+    },
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        -14.1
+      ],
+      "goto": "swamp",
+      "rotY": 0,
+      "label": "к болоту",
+      "requires": "father_truth",
+      "lockedText": "У меня остались дела в деревне. Знахарка и отцовский дом."
+    },
+    {
+      "model": "door",
+      "pos": [
+        -7.5,
+        0,
+        9.6
+      ],
+      "goto": "house",
+      "rotY": 3.141593,
+      "label": "в дом отца",
+      "requires": "healer_truth",
+      "lockedText": "Дом заколочен. Надо спросить знахарку, где отец хранил вещи."
+    },
+    {
+      "model": "npc_healer",
+      "pos": [
+        -4.5,
+        0,
+        1.2
+      ],
+      "dialogueId": "village_healer"
+    },
+    {
+      "model": "npc_villager",
+      "pos": [
+        5,
+        0,
+        -2.6
+      ],
+      "dialogueId": "village_villager"
+    },
+    {
+      "model": "table",
+      "pos": [
+        -4.2,
+        0,
+        2.2
+      ]
+    },
+    {
+      "model": "key",
+      "pos": [
+        1.8,
+        0.04,
+        0.6
+      ],
+      "itemId": "well_key",
+      "itemName": "Ключ от шкатулки"
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        -11,
+        0,
+        0
+      ],
+      "lit": true
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        11,
+        0,
+        0
+      ],
+      "lit": true
+    },
+    {
+      "model": "brazier",
+      "pos": [
+        -2.5,
+        0,
+        -5
+      ],
+      "lit": true
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        0,
+        0,
+        11
+      ],
+      "lit": true
+    },
+    {
+      "model": "crate",
+      "pos": [
+        2.5,
+        0,
+        3.5
+      ]
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        2.5,
+        0.84,
+        3.5
+      ],
+      "itemId": "village_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -4.85,
+        0.9,
+        2.4
+      ],
+      "itemId": "village_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "crate",
+      "pos": [
+        3.3,
+        0,
+        3.5
+      ]
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        3.15,
+        0.84,
+        3.5
+      ],
+      "itemId": "village_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        -5.05,
+        0.9,
+        2.4
+      ],
+      "itemId": "village_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "note",
+      "pos": [
+        -4.2,
+        0.9,
+        2.2
+      ],
+      "itemId": "note_03",
+      "itemName": "Лист знахарки",
+      "itemDesc": "Свидетельство 3 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«У заражённых появляются одинаковые воспоминания. Человек, которого они называют дедом. Дом, которого не было.\n\nТабак глушит голос, но не убирает метку. Смерть Сердца должна оборвать нить. Должна.»",
+      "noteIndex": 3
+    }
+  ],
+  "triggers": [
+    {
+      "id": "well",
+      "pos": [
+        0,
+        0,
+        -2.8
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Похмелье: У колодца что-то блестит. Надеюсь, не мои последние зубы."
+    }
+  ]
+}

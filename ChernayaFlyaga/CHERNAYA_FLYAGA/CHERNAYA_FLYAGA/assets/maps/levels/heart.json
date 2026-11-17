@@ -1,0 +1,154 @@
+{
+  "id": "heart",
+  "name": "Сердце Тьмы",
+  "act": 5,
+  "playerBound": 8.4,
+  "ambient": {
+    "fogColor": "#151b17",
+    "fogNear": 6,
+    "fogFar": 36,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.5,
+    "moonIntensity": 0.35,
+    "hemiIntensity": 0.55
+  },
+  "audio": {
+    "ambient": "tavern_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 6.7,
+    "yaw": 0
+  },
+  "spawnFromDoor": {
+    "catacombs": {
+      "x": 0,
+      "y": 1.7,
+      "z": 6.7,
+      "yaw": 0
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        18.0,
+        0.2,
+        18.0
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "wood",
+      "collide": false
+    },
+    {
+      "size": [
+        18.0,
+        7,
+        0.4
+      ],
+      "pos": [
+        0,
+        3.5,
+        -9.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        18.0,
+        7,
+        0.4
+      ],
+      "pos": [
+        0,
+        3.5,
+        9.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        7,
+        18.0
+      ],
+      "pos": [
+        -9.0,
+        3.5,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        7,
+        18.0
+      ],
+      "pos": [
+        9.0,
+        3.5,
+        0
+      ],
+      "tex": "wall_stone"
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        0.5,
+        0,
+        8.5
+      ],
+      "goto": "catacombs",
+      "rotY": 3.141593,
+      "label": "вернуться за воспоминаниями"
+    },
+    {
+      "model": "heart",
+      "pos": [
+        0,
+        0.09,
+        -2
+      ],
+      "event": "heart"
+    },
+    {
+      "model": "brazier",
+      "pos": [
+        -4,
+        0,
+        1.2
+      ],
+      "lit": true
+    },
+    {
+      "model": "brazier",
+      "pos": [
+        4,
+        0,
+        1.2
+      ],
+      "lit": true
+    }
+  ],
+  "triggers": [
+    {
+      "id": "heart",
+      "pos": [
+        0,
+        0,
+        4
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Дед: Ну вот. Мы и дома. Не вспоминай — просто прими."
+    }
+  ]
+}

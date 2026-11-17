@@ -1,0 +1,269 @@
+{
+  "id": "house",
+  "name": "Дом отца · чердак",
+  "act": 3,
+  "playerBound": 5.4,
+  "ambient": {
+    "fogColor": "#151b17",
+    "fogNear": 6,
+    "fogFar": 36,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.5,
+    "moonIntensity": 0.35,
+    "hemiIntensity": 0.55
+  },
+  "audio": {
+    "ambient": "tavern_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 4.3,
+    "yaw": 0
+  },
+  "spawnFromDoor": {},
+  "geometry": [
+    {
+      "size": [
+        12.0,
+        0.2,
+        12.0
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "wood",
+      "collide": false
+    },
+    {
+      "size": [
+        12.0,
+        4,
+        0.4
+      ],
+      "pos": [
+        0,
+        2.0,
+        -6.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        12.0,
+        4,
+        0.4
+      ],
+      "pos": [
+        0,
+        2.0,
+        6.0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        4,
+        12.0
+      ],
+      "pos": [
+        -6.0,
+        2.0,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.4,
+        4,
+        12.0
+      ],
+      "pos": [
+        6.0,
+        2.0,
+        0
+      ],
+      "tex": "wall_stone"
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        5.3
+      ],
+      "goto": "village",
+      "rotY": 3.141593,
+      "label": "в деревню"
+    },
+    {
+      "model": "table",
+      "pos": [
+        -2.6,
+        0,
+        -2.5
+      ]
+    },
+    {
+      "model": "table",
+      "pos": [
+        2.4,
+        0,
+        -3.6
+      ]
+    },
+    {
+      "model": "chest",
+      "pos": [
+        3.7,
+        0,
+        1.5
+      ],
+      "event": "father_chest",
+      "label": "отцовский сундук"
+    },
+    {
+      "model": "lighter",
+      "pos": [
+        -2.15,
+        0.9,
+        -2.5
+      ],
+      "itemId": "lighter"
+    },
+    {
+      "model": "fuel",
+      "pos": [
+        2,
+        0.9,
+        -3.6
+      ],
+      "itemId": "house_fuel"
+    },
+    {
+      "model": "lamp",
+      "pos": [
+        0,
+        0,
+        1.7
+      ],
+      "lit": true
+    },
+    {
+      "model": "candle",
+      "pos": [
+        -2.6,
+        0.9,
+        -2.9
+      ],
+      "lit": true
+    },
+    {
+      "model": "crate",
+      "pos": [
+        -4.1,
+        0,
+        2.5
+      ]
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -4.1,
+        0.84,
+        2.5
+      ],
+      "itemId": "house_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        2.8,
+        0.9,
+        -3.6
+      ],
+      "itemId": "house_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "crate",
+      "pos": [
+        -3.3,
+        0,
+        2.5
+      ]
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        -3.4499999999999997,
+        0.84,
+        2.5
+      ],
+      "itemId": "house_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        2.5999999999999996,
+        0.9,
+        -3.6
+      ],
+      "itemId": "house_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "note",
+      "pos": [
+        -2.6,
+        0.9,
+        -2.5
+      ],
+      "itemId": "note_04",
+      "itemName": "Письмо отца",
+      "itemDesc": "Свидетельство 4 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Сын. Если ты это читаешь, значит, я не вернулся. В монастыре я слышал отца. Но мой отец умер до моего рождения.\n\nУ тебя никогда не было деда. Что бы ты ни помнил — это не память. Оно ищет для себя знакомое лицо. Не дай ему стать твоим.»",
+      "noteIndex": 4
+    },
+    {
+      "model": "note",
+      "pos": [
+        2.4,
+        0.9,
+        -3.6
+      ],
+      "itemId": "note_05",
+      "itemName": "Пустая родословная",
+      "itemDesc": "Свидетельство 5 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Мать. Отец. Я.\n\nНа месте имени деда бумага протёрта до дыр. Под ней нет чернил. Их здесь никогда не было.»",
+      "noteIndex": 5
+    }
+  ],
+  "triggers": [
+    {
+      "id": "attic",
+      "pos": [
+        0,
+        0,
+        2.8
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Дед: Я же говорил — всё сохранил для тебя.\nПохмелье: На письме написано «сыну»."
+    }
+  ]
+}

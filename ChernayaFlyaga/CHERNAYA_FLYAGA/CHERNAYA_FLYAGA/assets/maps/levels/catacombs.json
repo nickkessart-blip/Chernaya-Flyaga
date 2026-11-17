@@ -1,0 +1,227 @@
+{
+  "id": "catacombs",
+  "name": "Катакомбы",
+  "act": 5,
+  "playerBound": 14,
+  "ambient": {
+    "fogColor": "#151b17",
+    "fogNear": 6,
+    "fogFar": 36,
+    "ambientColor": "#9daea1",
+    "ambientIntensity": 0.5,
+    "moonIntensity": 0.35,
+    "hemiIntensity": 0.55
+  },
+  "audio": {
+    "ambient": "tavern_ambient",
+    "music": "dark_ambient"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 1.7,
+    "z": 12,
+    "yaw": 0
+  },
+  "spawnFromDoor": {
+    "monastery": {
+      "x": 0,
+      "y": 1.7,
+      "z": 12,
+      "yaw": 0
+    },
+    "heart": {
+      "x": 0,
+      "y": 1.7,
+      "z": -12,
+      "yaw": 3.141593
+    }
+  },
+  "geometry": [
+    {
+      "size": [
+        29.2,
+        0.2,
+        29.2
+      ],
+      "pos": [
+        0,
+        -0.14,
+        0
+      ],
+      "tex": "wood",
+      "collide": false
+    },
+    {
+      "size": [
+        0.5,
+        4,
+        30
+      ],
+      "pos": [
+        -5,
+        2,
+        0
+      ],
+      "tex": "wall_stone"
+    },
+    {
+      "size": [
+        0.5,
+        4,
+        30
+      ],
+      "pos": [
+        5,
+        2,
+        0
+      ],
+      "tex": "wall_stone"
+    }
+  ],
+  "props": [
+    {
+      "model": "door",
+      "pos": [
+        0.5,
+        0,
+        14.1
+      ],
+      "goto": "monastery",
+      "rotY": 3.141593,
+      "label": "в монастырь"
+    },
+    {
+      "model": "door",
+      "pos": [
+        -0.5,
+        0,
+        -14.1
+      ],
+      "goto": "heart",
+      "rotY": 0,
+      "label": "к Сердцу Тьмы"
+    },
+    {
+      "model": "table",
+      "pos": [
+        -2,
+        0,
+        -7.5
+      ]
+    },
+    {
+      "model": "npc_stranger",
+      "pos": [
+        2.5,
+        0,
+        -10.5
+      ],
+      "dialogueId": "catacombs_stranger"
+    },
+    {
+      "model": "crate",
+      "pos": [
+        2.9,
+        0,
+        5
+      ]
+    },
+    {
+      "model": "torch",
+      "pos": [
+        -4.6,
+        1,
+        8
+      ],
+      "lit": true
+    },
+    {
+      "model": "torch",
+      "pos": [
+        4.6,
+        1,
+        0
+      ],
+      "lit": true
+    },
+    {
+      "model": "torch",
+      "pos": [
+        -4.6,
+        1,
+        -10
+      ],
+      "lit": true
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        -2.65,
+        0.9,
+        -7.5
+      ],
+      "itemId": "catacombs_bottle_1",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "bottle_alcohol",
+      "pos": [
+        2.9,
+        0.84,
+        5
+      ],
+      "itemId": "catacombs_bottle_2",
+      "onCollect": {
+        "alcohol": 3
+      }
+    },
+    {
+      "model": "tobacco_pouch",
+      "pos": [
+        -1.4,
+        0.9,
+        -7.5
+      ],
+      "itemId": "catacombs_tobacco_1"
+    },
+    {
+      "model": "matchbox",
+      "pos": [
+        2.6999999999999997,
+        0.84,
+        5
+      ],
+      "itemId": "catacombs_matches_1",
+      "consumeOnly": true
+    },
+    {
+      "model": "note",
+      "pos": [
+        -2,
+        0.9,
+        -7.5
+      ],
+      "itemId": "note_08",
+      "itemName": "Восьмое свидетельство",
+      "itemDesc": "Свидетельство 8 из 8. Можно прочесть в инвентаре.",
+      "readable": true,
+      "readText": "«Я подошёл к Сердцу. Оно говорило голосом моего отца. Я ответил ему по имени — и на миг увидел пустоту.\n\nНе спорь с голосом. Вспомни, откуда он взялся. Согласие — дверь. Память — единственный способ её закрыть.»",
+      "noteIndex": 8
+    }
+  ],
+  "triggers": [
+    {
+      "id": "catacombs",
+      "pos": [
+        0,
+        0,
+        9.5
+      ],
+      "radius": 2,
+      "once": true,
+      "action": "showText:Похмелье: Ты помнишь письмо. Держись за него. Хоть за что-нибудь."
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111c19" />
+    <title>Черная Фляга</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="in-menu">
+    <canvas id="game" aria-label="Трёхмерный мир игры"></canvas>
+    <div id="loading">
+      <span class="eyebrow">ЧЁРНАЯ ФЛЯГА</span><span id="loading-text">Пробуждаем деревню…</span
+      ><span class="loading-line"></span>
+    </div>
+    <div id="fatal" hidden>
+      <span class="eyebrow">НЕ УДАЛОСЬ ПРОСНУТЬСЯ</span>
+      <h2>Игра не запустилась</h2>
+      <p id="fatal-text"></p>
+      <button class="btn" onclick="location.reload()">Попробовать снова</button>
+    </div>
+    <div id="vignette"></div>
+    <div id="flask-overlay"></div>
+    <div id="toshnota-vignette"></div>
+    <div id="infection-edge"></div>
+    <div id="cough-vignette"></div>
+    <div id="hangover-overlay"></div>
+    <div id="grain"></div>
+    <header id="location-hud">
+      <span class="eyebrow" id="act-label">АКТ 0 · ПРОЛОГ</span
+      ><span id="location-name">Подворотня</span><i></i>
+    </header>
+    <div id="objective">
+      <span class="eyebrow">НУЖНО ВСПОМНИТЬ</span><span id="objective-text"></span
+      ><span id="memory-count">Свидетельства <b id="notes-count">0 / 8</b></span>
+    </div>
+    <div id="crosshair"></div>
+    <div id="action-hint"></div>
+    <div id="subtitle" role="status" aria-live="polite"></div>
+    <div id="hud-bottom">
+      <div class="status-group">
+        <span class="eyebrow">ЛОМКА</span>
+        <div id="toshnota-bar"><div id="toshnota-fill"></div></div>
+        <span id="toshnota-text">ЯСНО</span>
+      </div>
+      <div class="status-group" id="infection-hud">
+        <span class="eyebrow">МЕТКА</span>
+        <div id="infection-bar"><div id="infection-fill"></div></div>
+        <span id="infection-label">ЧИСТ</span>
+      </div>
+    </div>
+    <div id="resource-hud">
+      <div id="flask-hud" class="empty">
+        <div id="flask-bar"><div id="flask-fill"></div></div>
+        <div><span class="eyebrow" id="hud-flask">ФЛЯГА</span><b id="flask-count">0 / 3</b></div>
+      </div>
+      <div id="pipe-hud">
+        <span class="eyebrow" id="hud-pipe">ТРУБКА</span
+        ><span id="tobacco-hud">Табак <b id="tobacco-count">0</b></span
+        ><span id="matches-hud">Спички <b id="matches-count">8</b></span
+        ><span id="fuel-hud" hidden>Бензин <b id="fuel-count">0</b></span>
+      </div>
+    </div>
+    <div id="dialogue" class="overlay">
+      <div id="dialogue-box">
+        <span class="eyebrow">РАЗГОВОР</span
+        ><button class="close" id="dialogue-close" aria-label="Закончить разговор">×</button>
+        <h2 id="dialogue-speaker"></h2>
+        <p id="dialogue-text"></p>
+        <div id="dialogue-options"></div>
+        <span class="muted">1–5 · ответить &nbsp; Esc · отойти</span>
+      </div>
+    </div>
+    <div id="inspect" class="overlay">
+      <button class="close" id="inspect-back" aria-label="Вернуть предмет">×</button>
+      <div class="inspect-copy">
+        <span class="eyebrow">В РУКАХ</span>
+        <h2 id="inspect-name"></h2>
+        <p id="inspect-desc"></p>
+        <button class="btn" id="inspect-accept">Взять</button
+        ><span id="inspect-hint" class="muted"></span>
+      </div>
+    </div>
+    <div id="inventory" class="overlay">
+      <div id="inventory-box" class="panel">
+        <button class="close" id="inventory-close" aria-label="Закрыть инвентарь">×</button
+        ><span class="eyebrow">ТО, ЧТО ОСТАЛОСЬ СО МНОЙ</span>
+        <h2 id="inventory-title">Вещи и свидетельства</h2>
+        <div id="inventory-grid"></div>
+        <div id="inventory-details">
+          <h3 id="inventory-name"></h3>
+          <p id="inventory-desc"></p>
+          <button id="inventory-action" class="btn">Прочесть</button>
+        </div>
+        <span id="inventory-hint" class="muted"></span>
+      </div>
+    </div>
+    <div id="reader" class="overlay">
+      <div id="reader-box">
+        <span class="eyebrow">СВИДЕТЕЛЬСТВО</span>
+        <h2 id="reader-title"></h2>
+        <div id="reader-text"></div>
+        <button id="reader-close" class="btn">Закрыть · Esc</button>
+      </div>
+    </div>
+    <div id="pause" class="overlay">
+      <div id="pause-box" class="panel">
+        <span class="eyebrow">МИР ПОДОЖДЁТ</span>
+        <h2 id="pause-title">Тишина</h2>
+        <button class="btn" id="pause-resume">Продолжить</button
+        ><button class="btn" id="pause-save">Сохранить</button
+        ><button class="btn" id="pause-settings">Настройки</button
+        ><button class="btn secondary" id="pause-menu">В главное меню</button>
+      </div>
+    </div>
+    <div id="settings">
+      <div id="settings-box">
+        <div id="settings-tabs">
+          <button class="settings-tab active" data-tab="sound">Звук</button>
+          <button class="settings-tab" data-tab="graphics">Графика</button>
+          <button class="settings-tab" data-tab="keys">Клавиатура</button>
+        </div>
+        <div class="settings-content active" data-content="sound">
+          <div class="set-row">
+            <label>Мастер</label>
+            <input type="range" id="set-master" min="0" max="1" step="0.01" value="1" />
+            <span class="set-val" id="set-master-val">100%</span>
+          </div>
+          <div class="set-row">
+            <label>Музыка</label>
+            <input type="range" id="set-music" min="0" max="1" step="0.01" value="0.7" />
+            <span class="set-val" id="set-music-val">70%</span>
+            <button class="test-btn" id="test-music">Прослушать</button>
+          </div>
+          <div class="set-row">
+            <label>Эффекты</label>
+            <input type="range" id="set-sfx" min="0" max="1" step="0.01" value="0.9" />
+            <span class="set-val" id="set-sfx-val">90%</span>
+            <button class="test-btn" id="test-sfx">Прослушать</button>
+          </div>
+          <div class="set-row">
+            <label>Голос · субтитры</label>
+            <input type="range" id="set-voice" disabled min="0" max="1" step="0.01" value="1" />
+            <span class="set-val" id="set-voice-val">100%</span>
+          </div>
+        </div>
+        <div class="settings-content" data-content="graphics">
+          <div class="set-row">
+            <label>Качество</label>
+            <div id="quality-options">
+              <button class="quality-btn" data-q="low">Низкое</button>
+              <button class="quality-btn" data-q="medium">Среднее</button>
+              <button class="quality-btn" data-q="high">Высокое</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <label>Чувствительность</label>
+            <input type="range" id="set-sens" min="0.2" max="3" step="0.05" value="1" />
+            <span class="set-val" id="set-sens-val">1.00×</span>
+          </div>
+          <div class="set-row">
+            <label>Инверсия Y</label>
+            <input type="checkbox" id="set-invert" />
+          </div>
+          <div class="set-row">
+            <label for="set-motion">Мягкая камера</label
+            ><input type="checkbox" id="set-motion" /><span class="set-val">Без тряски</span>
+          </div>
+          <div class="set-row">
+            <label for="set-brightness">Яркость</label
+            ><input
+              type="range"
+              id="set-brightness"
+              min="0.65"
+              max="1.8"
+              step="0.05"
+              value="1.15"
+            /><span class="set-val" id="set-brightness-val">1.15</span>
+          </div>
+          <div class="set-row">
+            <label>FPS</label>
+            <div class="indicator-bar">
+              <div class="indicator-fill" id="fps-bar" style="width: 0%"></div>
+            </div>
+            <span class="set-val" id="fps-val">--</span>
+          </div>
+        </div>
+        <div class="settings-content" data-content="keys">
+          <div id="keybinds-list"></div>
+        </div>
+        <div class="settings-actions">
+          <button id="settings-reset" class="btn" style="font-size: 11px; padding: 10px 20px">
+            Сброс
+          </button>
+          <button id="settings-close">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ending" class="overlay">
+      <div class="panel ending-panel">
+        <span class="eyebrow" id="ending-kicker">ПОСЛЕДНИЙ ВЫБОР</span>
+        <h2 id="ending-title">Сердце Тьмы</h2>
+        <p id="ending-text"></p>
+        <div id="ending-buttons"></div>
+        <span class="muted" id="ending-hint"></span>
+      </div>
+    </div>
+    <div id="fade"></div>
+    <div id="hint">
+      <span class="eyebrow">ТЫ ЕЩЁ ЗДЕСЬ</span>
+      <h2>Открой глаза</h2>
+      <button class="btn" id="hint-play">Нажми, чтобы продолжить</button>
+      <div class="keys" id="controls-hint"></div>
+      <p class="muted">
+        Мышь — осмотреться. Esc — пауза.<br />Если мышь не захватилась, нажми ещё раз.
+      </p>
+    </div>
+    <div id="main-menu">
+      <div class="menu-shade"></div>
+      <div class="menu-top">
+        <span>ТЁМНОЕ СЛАВЯНСКОЕ ФЭНТЕЗИ</span><span>ИСТОРИЯ О ПАМЯТИ</span>
+      </div>
+      <main class="menu-copy">
+        <span class="eyebrow">НОЧЬ ЕЩЁ НЕ ЗАКОНЧИЛАСЬ</span>
+        <h1>Чёрная<br /><em>Фляга</em><span class="title-rule"></span></h1>
+        <p class="menu-intro">Некоторые голоса лучше не узнавать.</p>
+        <div id="main-menu-buttons">
+          <button class="menu-btn" id="menu-continue"><span>Продолжить</span><span>↗</span></button
+          ><button class="menu-btn primary" id="menu-new">
+            <span>Новая история</span><span>→</span></button
+          ><button class="menu-btn" id="menu-settings"><span>Настройки</span><span>+</span></button
+          ><button class="menu-btn" id="menu-exit"><span>Выход</span><span>×</span></button>
+        </div>
+        <p id="save-summary"></p>
+      </main>
+      <div class="menu-bottom">
+        <span id="main-menu-footer">v8.0 · сюжетный 3D-прототип</span><span>Лучше в наушниках</span>
+      </div>
+      <div class="menu-caption">
+        <span>01 / ПОДВОРОТНЯ</span><i></i>
+        <p>Здесь началась<br />чужая память.</p>
+      </div>
+    </div>
+    <script type="importmap">
+      { "imports": { "three": "./js/libs/three.module.js" } }
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

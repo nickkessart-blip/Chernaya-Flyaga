@@ -1,0 +1,14 @@
+{
+  "name": "chernaya-flyaga",
+  "version": "8.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline Three.js story prototype",
+  "scripts": {
+    "test": "node tests/state.test.js && python3 tools/validate_content.py",
+    "test:browser": "node tests/browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.1"
+  }
+}
